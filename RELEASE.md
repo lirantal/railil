@@ -83,6 +83,12 @@ git push origin HEAD --no-verify
 
 ## Version and publish
 
+The release workflow uses Changesets CLI v3 with `changesets/action` v2.
+The action inputs are `version-script`, `publish-script`, `commit-message`, and
+`pr-title`; the commands remain `npm run version` and `npm run release`.
+The old action inputs (`version`, `publish`, `commit`, and `title`) cause the
+action to fail before versioning or publishing.
+
 After the changeset lands on the release branch, run the configured package scripts when it is time to cut and publish the release:
 
 ```sh
